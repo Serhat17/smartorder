@@ -1,0 +1,146 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="container">
+      <div class="header-content">
+        <h1>👨‍💼 Waiter Dashboard</h1>
+        <div class="header-actions">
+          <span class="user-info">Welcome, {{ username }}</span>
+          <button class="btn btn-secondary" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div *ngIf="loading" class="loading">Loading orders...</div>
+
+    <div *ngIf="!loading">
+      <!-- Statistics -->
+      <div class="stats-section">
+        <div class="card">
+          <h2>📊 Popular Items (Last 7 Days)</h2>
+          <div *ngIf="popularItems.length === 0" class="empty-state">
+            No data available yet
+          </div>
+          <div *ngIf="popularItems.length > 0" class="popular-items">
+            <div *ngFor="let item of popularItems; let i = index" class="popular-item">
+              <span class="rank">{{ i + 1 }}</span>
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-count badge badge-info">{{ item.count }} orders</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Grid -->
+      <div class="orders-section">
+        <h2>📋 Active Orders</h2>
+        
+        <div class="orders-grid">
+          <!-- Pending Orders -->
+          <div class="order-column">
+            <h3 class="column-header pending">
+              Pending ({{ getOrdersByStatus('PENDING').length }})
+            </h3>
+            <div class="order-list">
+              <div *ngFor="let order of getOrdersByStatus('PENDING')" class="order-card card">
+                <div class="order-header">
+                  <span class="order-number">Order #{{ order.id }}</span>
+                  <span class="badge {{ getStatusBadgeClass(order.status) }}">
+                    {{ order.status }}
+                  </span>
+                </div>
+                <div class="order-details">
+                  <p><strong>Table:</strong> {{ order.table.tableNumber }}</p>
+                  <p><strong>Time:</strong> {{ formatTime(order.createdAt) }}</p>
+                  <p><strong>Items:</strong> {{ order.items.length }}</p>
+                  <p class="order-total"><strong>Total:</strong> ${{ order.totalAmount.toFixed(2) }}</p>
+                  <div *ngIf="order.customerNotes" class="customer-notes">
+                    <strong>Notes:</strong> {{ order.customerNotes }}
+                  </div>
+                </div>
+                <div class="order-items">
+                  <div *ngFor="let item of order.items" class="order-item-detail">
+                    {{ item.quantity }}x {{ item.menuItem.name }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- In Progress -->
+          <div class="order-column">
+            <h3 class="column-header in-progress">
+              In Progress ({{ getOrdersByStatus('IN_PROGRESS').length }})
+            </h3>
+            <div class="order-list">
+              <div *ngFor="let order of getOrdersByStatus('IN_PROGRESS')" class="order-card card">
+                <div class="order-header">
+                  <span class="order-number">Order #{{ order.id }}</span>
+                  <span class="badge {{ getStatusBadgeClass(order.status) }}">
+                    {{ order.status }}
+                  </span>
+                </div>
+                <div class="order-details">
+                  <p><strong>Table:</strong> {{ order.table.tableNumber }}</p>
+                  <p><strong>Time:</strong> {{ formatTime(order.createdAt) }}</p>
+                  <p class="order-total"><strong>Total:</strong> ${{ order.totalAmount.toFixed(2) }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ready Soon -->
+          <div class="order-column">
+            <h3 class="column-header ready-soon">
+              Ready Soon ({{ getOrdersByStatus('READY_IN_10_MIN').length }})
+            </h3>
+            <div class="order-list">
+              <div *ngFor="let order of getOrdersByStatus('READY_IN_10_MIN')" class="order-card card">
+                <div class="order-header">
+                  <span class="order-number">Order #{{ order.id }}</span>
+                  <span class="badge {{ getStatusBadgeClass(order.status) }}">
+                    Ready in 10 min
+                  </span>
+                </div>
+                <div class="order-details">
+                  <p><strong>Table:</strong> {{ order.table.tableNumber }}</p>
+                  <p><strong>Time:</strong> {{ formatTime(order.createdAt) }}</p>
+                  <p class="order-total"><strong>Total:</strong> ${{ order.totalAmount.toFixed(2) }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ready for Pickup -->
+          <div class="order-column">
+            <h3 class="column-header ready">
+              Ready ({{ getOrdersByStatus('READY').length }})
+            </h3>
+            <div class="order-list">
+              <div *ngFor="let order of getOrdersByStatus('READY')" class="order-card card highlight">
+                <div class="order-header">
+                  <span class="order-number">Order #{{ order.id }}</span>
+                  <span class="badge {{ getStatusBadgeClass(order.status) }}">
+                    {{ order.status }}
+                  </span>
+                </div>
+                <div class="order-details">
+                  <p><strong>Table:</strong> {{ order.table.tableNumber }}</p>
+                  <p><strong>Time:</strong> {{ formatTime(order.createdAt) }}</p>
+                  <p class="order-total"><strong>Total:</strong> ${{ order.totalAmount.toFixed(2) }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div *ngIf="notification" class="notification">
+    {{ notification.message }}
+  </div>
+</div>

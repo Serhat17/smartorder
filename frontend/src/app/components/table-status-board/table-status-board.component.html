@@ -1,0 +1,105 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="container">
+      <div class="header-content">
+        <h1>🪑 Table Status Board</h1>
+        <div class="header-actions">
+          <span class="user-info">Welcome, {{ username }}</span>
+          <button class="btn btn-secondary" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div *ngIf="loading" class="loading">Loading tables...</div>
+
+    <div *ngIf="!loading">
+      <!-- Summary Cards -->
+      <div class="summary-section">
+        <div class="summary-card available">
+          <div class="summary-icon">✅</div>
+          <div class="summary-content">
+            <h3>{{ getAvailableCount() }}</h3>
+            <p>Available</p>
+          </div>
+        </div>
+
+        <div class="summary-card occupied">
+          <div class="summary-icon">👥</div>
+          <div class="summary-content">
+            <h3>{{ getOccupiedCount() }}</h3>
+            <p>Occupied</p>
+          </div>
+        </div>
+
+        <div class="summary-card reserved">
+          <div class="summary-icon">📅</div>
+          <div class="summary-content">
+            <h3>{{ getReservedCount() }}</h3>
+            <p>Reserved</p>
+          </div>
+        </div>
+
+        <div class="summary-card total">
+          <div class="summary-icon">🏪</div>
+          <div class="summary-content">
+            <h3>{{ tables.length }}</h3>
+            <p>Total Tables</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Grid -->
+      <div class="tables-section">
+        <h2>Table Overview</h2>
+        <div class="table-grid">
+          <div *ngFor="let table of tables" 
+               class="table-card"
+               [style.border-color]="getStatusColor(table.status)">
+            <div class="table-header" [style.background-color]="getStatusColor(table.status)">
+              <span class="table-icon">{{ getStatusIcon(table.status) }}</span>
+              <h3>{{ table.tableNumber }}</h3>
+            </div>
+            <div class="table-body">
+              <div class="table-info">
+                <span class="label">Status:</span>
+                <span class="value status" [style.color]="getStatusColor(table.status)">
+                  {{ table.status }}
+                </span>
+              </div>
+              <div class="table-info">
+                <span class="label">Capacity:</span>
+                <span class="value">{{ table.capacity }} people</span>
+              </div>
+              <div class="table-info qr-info">
+                <span class="label">QR Code:</span>
+                <span class="value qr-code">{{ table.qrCode }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <h3>Status Legend:</h3>
+        <div class="legend-items">
+          <div class="legend-item">
+            <span class="legend-dot" style="background-color: #28a745;"></span>
+            <span>Available - Ready for customers</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background-color: #dc3545;"></span>
+            <span>Occupied - Currently serving</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background-color: #ffc107;"></span>
+            <span>Reserved - Upcoming reservation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

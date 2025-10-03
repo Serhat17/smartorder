@@ -1,0 +1,102 @@
+<div class="receipt-container">
+  <!-- Print Button (Hidden when printing) -->
+  <div class="no-print actions">
+    <button class="btn btn-primary" (click)="printReceipt()">🖨️ Print Receipt</button>
+  </div>
+
+  <!-- Receipt -->
+  <div class="receipt" *ngIf="order">
+    <!-- Header -->
+    <div class="receipt-header">
+      <h1>SmartOrder</h1>
+      <p>Restaurant Receipt</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Order Info -->
+    <div class="receipt-section">
+      <div class="info-row">
+        <span class="label">Order #:</span>
+        <span class="value">{{ order.id }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Table:</span>
+        <span class="value">{{ order.table?.tableNumber }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Date:</span>
+        <span class="value">{{ currentDate }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Status:</span>
+        <span class="value">{{ order.status }}</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Items -->
+    <div class="receipt-section">
+      <h3>Order Items</h3>
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td>
+              <div class="item-name">{{ item.menuItem.name }}</div>
+              <div class="item-note" *ngIf="item.specialInstructions">
+                Note: {{ item.specialInstructions }}
+              </div>
+            </td>
+            <td class="center">{{ item.quantity }}</td>
+            <td class="right">${{ formatCurrency(item.priceAtOrder) }}</td>
+            <td class="right">${{ formatCurrency(item.subtotal) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Customer Notes -->
+    <div class="receipt-section" *ngIf="order.customerNotes">
+      <div class="info-row">
+        <span class="label">Notes:</span>
+        <span class="value">{{ order.customerNotes }}</span>
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <div class="receipt-section totals">
+      <div class="total-row">
+        <span class="label">Subtotal:</span>
+        <span class="value">${{ formatCurrency(calculateSubtotal()) }}</span>
+      </div>
+      <div class="total-row">
+        <span class="label">Tax (8%):</span>
+        <span class="value">${{ formatCurrency(calculateTax()) }}</span>
+      </div>
+      <div class="divider thin"></div>
+      <div class="total-row grand-total">
+        <span class="label">Total:</span>
+        <span class="value">${{ formatCurrency(calculateTotal()) }}</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Footer -->
+    <div class="receipt-footer">
+      <p>Thank you for dining with us!</p>
+      <p class="small">Please come again</p>
+      <div class="barcode">| | || ||| || | ||| | ||</div>
+    </div>
+  </div>
+</div>

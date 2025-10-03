@@ -1,0 +1,88 @@
+<div class="menu-container">
+  <!-- Header -->
+  <header class="menu-header">
+    <div class="container">
+      <h1>🍕 SmartOrder Menu</h1>
+      <div class="header-info">
+        <span *ngIf="table" class="table-badge">Table {{ table.tableNumber }}</span>
+        <button class="cart-button btn btn-primary" (click)="toggleCart()">
+          🛒 Cart ({{ cartItemCount }})
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-section">
+    <div class="container">
+      <div class="search-bar">
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+          placeholder="🔍 Search menu items..."
+          class="search-input">
+        <button *ngIf="searchTerm" class="clear-search" (click)="searchTerm = ''; onSearchChange()">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories">
+    <div class="container">
+      <button 
+        *ngFor="let category of categories"
+        class="category-btn"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu Items -->
+  <div class="container">
+    <div *ngIf="loading" class="loading">Loading menu...</div>
+
+    <div *ngIf="!loading" class="menu-grid grid grid-3">
+      <div *ngFor="let item of filteredItems" class="menu-item card">
+        <div class="item-image">
+          <div class="placeholder-image">{{ item.category }}</div>
+        </div>
+        <div class="item-details">
+          <h3>{{ item.name }}</h3>
+          <p class="description">{{ item.description }}</p>
+          <div class="item-footer">
+            <span class="price">${{ item.price.toFixed(2) }}</span>
+            <button 
+              class="btn btn-primary"
+              [disabled]="!item.available"
+              (click)="addToCart(item)">
+              {{ item.available ? 'Add to Cart' : 'Unavailable' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && filteredItems.length === 0" class="empty-state">
+      <p>No items found in this category.</p>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" [class.open]="showCart">
+    <app-cart 
+      [table]="table" 
+      (close)="toggleCart()"
+      (orderPlaced)="showNotification($event)">
+    </app-cart>
+  </div>
+
+  <!-- Notification -->
+  <div *ngIf="notification" class="notification">
+    {{ notification.message }}
+  </div>
+</div>

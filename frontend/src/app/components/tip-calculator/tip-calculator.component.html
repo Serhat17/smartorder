@@ -1,0 +1,67 @@
+<div class="tip-calculator-container">
+  <div class="tip-calculator">
+    <h3>💰 Calculate Tip</h3>
+    
+    <!-- Subtotal Display -->
+    <div class="amount-display">
+      <div class="amount-row">
+        <span class="label">Subtotal:</span>
+        <span class="value">${{ formatCurrency(subtotal) }}</span>
+      </div>
+    </div>
+
+    <!-- Tip Presets -->
+    <div class="tip-presets">
+      <h4>Select Tip Amount:</h4>
+      <div class="preset-buttons">
+        <button 
+          *ngFor="let preset of tipPresets"
+          class="preset-btn"
+          [class.active]="!useCustomTip && tipPercentage === preset.value"
+          (click)="selectTipPreset(preset.value)">
+          {{ preset.label }}
+        </button>
+        <button 
+          class="preset-btn custom-btn"
+          [class.active]="useCustomTip"
+          (click)="enableCustomTip()">
+          Custom
+        </button>
+      </div>
+    </div>
+
+    <!-- Custom Tip Input -->
+    <div *ngIf="useCustomTip" class="custom-tip-input">
+      <label>Custom Tip Percentage:</label>
+      <div class="input-group">
+        <input 
+          type="number" 
+          [(ngModel)]="customTipPercentage"
+          (ngModelChange)="updateCustomTip()"
+          min="0"
+          max="100"
+          class="form-control">
+        <span class="input-suffix">%</span>
+      </div>
+    </div>
+
+    <!-- Tip Breakdown -->
+    <div class="tip-breakdown">
+      <div class="breakdown-row">
+        <span class="label">Tip Amount ({{ useCustomTip ? customTipPercentage : tipPercentage }}%):</span>
+        <span class="value tip-value">${{ formatCurrency(tipAmount) }}</span>
+      </div>
+      <div class="breakdown-row total-row">
+        <span class="label">Total:</span>
+        <span class="value total-value">${{ formatCurrency(total) }}</span>
+      </div>
+    </div>
+
+    <!-- Split Bill Option -->
+    <div class="split-section">
+      <p class="helper-text">
+        💡 Tip: {{ useCustomTip ? customTipPercentage : tipPercentage }}% is customary for good service
+      </p>
+    </div>
+  </div>
+</div>

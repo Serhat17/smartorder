@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: smartorder-db
+    environment:
+      POSTGRES_DB: smartorder
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - smartorder-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: smartorder-backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: smartorder
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: your-secret-key-change-this-in-production-min-256-bits
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - smartorder-network
+    restart: unless-stopped
+
+  notification-service:
+    build: ./notification-service
+    container_name: smartorder-notifications
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    networks:
+      - smartorder-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: smartorder-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+      - notification-service
+    networks:
+      - smartorder-network
+    restart: unless-stopped
+
+networks:
+  smartorder-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

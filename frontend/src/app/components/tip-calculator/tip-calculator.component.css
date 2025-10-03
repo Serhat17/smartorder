@@ -1,0 +1,214 @@
+.tip-calculator-container {
+  padding: 1rem;
+}
+
+.tip-calculator {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.tip-calculator h3 {
+  margin: 0 0 1.5rem 0;
+  color: #333;
+  font-size: 1.5rem;
+  text-align: center;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 0.75rem;
+}
+
+.tip-calculator h4 {
+  margin: 0 0 1rem 0;
+  color: #666;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Amount Display */
+.amount-display {
+  background: #f5f5f5;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.amount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.amount-row .label {
+  color: #666;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.amount-row .value {
+  color: #333;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Tip Presets */
+.tip-presets {
+  margin-bottom: 1.5rem;
+}
+
+.preset-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.preset-btn {
+  padding: 0.75rem 1rem;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.preset-btn:hover {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.preset-btn.active {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+}
+
+.custom-btn.active {
+  background: #764ba2;
+  border-color: #764ba2;
+}
+
+/* Custom Tip Input */
+.custom-tip-input {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.custom-tip-input label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #666;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-group .form-control {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.input-group .form-control:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.input-suffix {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+/* Tip Breakdown */
+.tip-breakdown {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.breakdown-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.breakdown-row .label {
+  color: #666;
+  font-weight: 500;
+}
+
+.breakdown-row .value {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.tip-value {
+  color: #667eea;
+}
+
+.total-row {
+  background: #667eea;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 0.75rem;
+}
+
+.total-row .label,
+.total-row .value {
+  color: white;
+}
+
+.total-value {
+  font-size: 1.5rem !important;
+}
+
+/* Split Section */
+.split-section {
+  text-align: center;
+}
+
+.helper-text {
+  margin: 0;
+  color: #999;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .preset-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tip-calculator {
+    padding: 1rem;
+  }
+
+  .amount-row .value {
+    font-size: 1.1rem;
+  }
+}
